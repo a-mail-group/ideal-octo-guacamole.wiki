@@ -2,4 +2,16 @@
 
 * `dropkin_abort()` should emit a syslog message.
 * Consider copying structures like `DROPKIN_inode_t` instead of doing noisy (and potentially unsafe) pointer extraction.
-* Allow limited read access to deprivileged (MLS and ISO_ID) processes on directories.
+* Allow limited read access to deprivileged (MLS and ISO_ID) processes on directori
+
+### Extensions:
+
+* Introduce an XATTR prefix (`"security.DROPKIN"`) for files.
+* Introduce per-process secure-flags, other than PLEDGE.
+  * A "no-root" flag, that causes the process to die, if successfully doing `setuid(0)` or `setgid(0)`.
+  * A "no-mount" flag, that denies `mount`, `unmount`, etc.
+  * A "no-kill" flag, that restrict sending signals to other processes.
+  * Some "device-protection" flags, that deny access to block devices, character devices, etc.
+  * A network protection flag, that prevents the network configuration from being altered.
+* A "Type Enforcement" implementation (if we don't already have something like this).
+  * Add a `te_id` field to `DROPKIN_inode_t` and a `te_caps` (array) field to `DROPKIN_credx_t`
