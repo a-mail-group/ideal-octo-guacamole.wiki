@@ -2,7 +2,7 @@
 
 * `dropkin_abort()` should emit a syslog message.
 * ~~Consider copying structures like `DROPKIN_inode_t` instead of doing noisy (and potentially unsafe) pointer extraction.~~ Done
-* Allow limited read access to deprivileged (MLS and ISO_ID) processes on directories and some system executables.
+* ~~Allow limited read access to deprivileged (MLS and ISO_ID) processes on directories and some system executables.~~ Done. Filesystem is readable by default.
 
 ### Extensions:
 
