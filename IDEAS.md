@@ -6,7 +6,7 @@
 
 ### Extensions:
 
-* Introduce an XATTR prefix (`"security.DROPKIN"`) for files.
+* ~~Introduce an XATTR prefix (`"security.DROPKIN"`) for files.~~ Done!
 * Introduce per-process secure-flags, other than PLEDGE.
   * A "no-root" flag, that causes the process to die, if successfully doing `setuid(0)` or `setgid(0)`.
   * A "no-mount" flag, that denies `mount`, `unmount`, etc.
